@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>对话场景练习模板</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <!-- 背景与样式 -->
+    <defs>
+        <style>
+            .bg { fill: #ffffff; rx: 15px; filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.1)); }
+            .title { font-size: 24px; font-weight: bold; fill: #333; text-anchor: middle; }
+            .subtitle { font-size: 14px; fill: #666; text-anchor: middle; }
+            .avatar { fill: #e0e0e0; stroke: #cc3333; stroke-width: 3px; }
+            .bubble-left { fill: #f8f9fa; stroke: #dcdcdc; stroke-width: 2px; rx: 10px; }
+            .bubble-right { fill: #e6f7ff; stroke: #91d5ff; stroke-width: 2px; rx: 10px; }
+            .text-static { font-size: 20px; fill: #333; font-family: "KaiTi", "Microsoft YaHei", serif; }
+            .btn-play { cursor: pointer; fill: #4CAF50; transition: 0.2s; }
+            .btn-play:hover { fill: #45a049; }
+            
+            /* 嵌入的 HTML 输入框样式 */
+            input.blank {
+                font-size: 18px;
+                font-family: "KaiTi", "Microsoft YaHei", serif;
+                color: #cc3333;
+                border: none;
+                border-bottom: 2px solid #cc3333;
+                background: transparent;
+                text-align: center;
+                width: 100%;
+                height: 30px;
+                outline: none;
+            }
+            input.blank::placeholder { color: #ffb3b3; font-size: 16px; }
+        </style>
+    </defs>
+
+    <!-- 主面板底板 -->
+    <rect class="bg" x="20" y="20" width="760" height="560" />
+    
+    <!-- 标题 -->
+    <text class="title" x="400" y="60">填空对话练习：指路与交通</text>
+    <text class="subtitle" x="400" y="85">在红线上输入你想替换的词语，然后点击喇叭🔊听一听你的对话！</text>
+
+    <!-- 第一句 (Speaker A - 左侧) -->
+    <circle cx="80" cy="150" r="30" class="avatar" />
+    <text x="80" y="195" font-size="14" fill="#333" text-anchor="middle">角色 A</text>
+    <rect class="bubble-left" x="130" y="120" width="550" height="60" />
+    
+    <foreignObject x="150" y="135" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            喂，<input type="text" id="a1_name" class="blank" style="width: 80px;" placeholder="李文">，
+            你什么时候能到 <input type="text" id="a1_loc" class="blank" style="width: 100px;" placeholder="饭店">？
+        </div>
+    </foreignObject>
+    <!-- 播放按钮 -->
+    <g class="btn-play" onclick="playAudio(1)" transform="translate(695, 135)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 第二句 (Speaker B - 右侧) -->
+    <circle cx="720" cy="250" r="30" class="avatar" />
+    <text x="720" y="295" font-size="14" fill="#333" text-anchor="middle">角色 B</text>
+    <rect class="bubble-right" x="120" y="220" width="550" height="60" />
+    
+    <foreignObject x="140" y="235" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            还不知道，正在找呢。它是不是在 <input type="text" id="b1_landmark" class="blank" style="width: 100px;" placeholder="超市"> 
+            <input type="text" id="b1_dir" class="blank" style="width: 60px;" placeholder="后边">？
+        </div>
+    </foreignObject>
+    <g class="btn-play" onclick="playAudio(2)" transform="translate(60, 235)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 第三句 (Speaker A - 左侧) -->
+    <circle cx="80" cy="350" r="30" class="avatar" />
+    <text x="80" y="395" font-size="14" fill="#333" text-anchor="middle">角色 A</text>
+    <rect class="bubble-left" x="130" y="320" width="550" height="60" />
+    
+    <foreignObject x="150" y="335" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            是的。你 <input type="text" id="a2_verb1" class="blank" style="width: 60px;" placeholder="开车"> 
+            没 <input type="text" id="a2_verb2" class="blank" style="width: 60px;" placeholder="开车">？
+        </div>
+    </foreignObject>
+    <g class="btn-play" onclick="playAudio(3)" transform="translate(695, 335)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 第四句 (Speaker B - 右侧) -->
+    <circle cx="720" cy="450" r="30" class="avatar" />
+    <text x="720" y="495" font-size="14" fill="#333" text-anchor="middle">角色 B</text>
+    <rect class="bubble-right" x="120" y="420" width="550" height="60" />
+    
+    <foreignObject x="140" y="435" width="500" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; font-size: 20px; font-family: 'KaiTi', serif;">
+            我没 <input type="text" id="b2_verb1" class="blank" style="width: 80px;" placeholder="开车">，
+            <input type="text" id="b2_verb2" class="blank" style="width: 80px;" placeholder="坐车"> 呢。
+        </div>
+    </foreignObject>
+    <g class="btn-play" onclick="playAudio(4)" transform="translate(60, 435)">
+        <circle cx="15" cy="15" r="18" fill="#e8f5e9" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M10 8 L22 15 L10 22 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- 交互与语音脚本 -->
+    <script>
+        // 获取输入框的值，如果为空则使用占位符(placeholder)的值作为默认发音
+        function getVal(id) {
+            const el = document.getElementById(id);
+            return el.value.trim() !== "" ? el.value : el.placeholder;
+        }
+
+        function playAudio(line) {
+            let textToSpeak = "";
+
+            // 提取完整的句子用于发音
+            if (line === 1) {
+                textToSpeak = "喂，" + getVal('a1_name') + "，你什么时候能到" + getVal('a1_loc') + "？";
+            } else if (line === 2) {
+                textToSpeak = "还不知道，正在找呢。它是不是在" + getVal('b1_landmark') + getVal('b1_dir') + "？";
+            } else if (line === 3) {
+                textToSpeak = "是的。你" + getVal('a2_verb1') + "没" + getVal('a2_verb2') + "？";
+            } else if (line === 4) {
+                textToSpeak = "我没" + getVal('b2_verb1') + "，" + getVal('b2_verb2') + "呢。";
+            }
+
+            // 使用浏览器原生的 Web Speech API 发音
+            if ('speechSynthesis' in window) {
+                // 停止当前可能正在播放的语音
+                window.speechSynthesis.cancel();
+                
+                let utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'zh-CN'; // 设置为中文发音
+                utterance.rate = 0.9;     // 语速稍微放慢，适合学生听
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("抱歉，您的浏览器不支持语音朗读功能。请尝试使用最新版的 Chrome 或 Edge 浏览器。");
+            }
+        }
+    </script>
+</svg>
+
+</body>
+</html>
